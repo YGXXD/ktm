@@ -234,6 +234,13 @@ int main(int argc, char* argv[])
     TEST_EQUAL(ktm::tanh(ktm::fvec3(0.5f, 1.2f, 2.0f)), ktm::fvec3(0.462117157f, 0.833654607f, 0.96402758f));
     TEST_EQUAL(ktm::tanh(ktm::fvec4(0.5f, 1.2f, 2.0f, 3.0f)),
                ktm::fvec4(0.462117157f, 0.833654607f, 0.96402758f, 0.995054754f));
+    TEST_EQUAL_WITH_EPSILON(ktm::sqrt(ktm::dvec4(4.0, 9.0, 16.0, 25.0)), ktm::dvec4(2.0, 3.0, 4.0, 5.0), 1e-14);
+    TEST_EQUAL_WITH_EPSILON(ktm::exp(ktm::dvec4(-2.0, 0.0, 1.0, 3.5)),
+                            ktm::dvec4(std::exp(-2.0), 1.0, std::exp(1.0), std::exp(3.5)), 1e-14);
+    TEST_EQUAL_WITH_EPSILON(ktm::log(ktm::dvec4(0.25, 1.0, 2.718281828459045, 20.0)),
+                            ktm::dvec4(std::log(0.25), 0.0, 1.0, std::log(20.0)), 1e-14);
+    TEST_EQUAL_WITH_EPSILON(ktm::tanh(ktm::dvec4(-2.0, -0.25, 0.5, 3.0)),
+                            ktm::dvec4(std::tanh(-2.0), std::tanh(-0.25), std::tanh(0.5), std::tanh(3.0)), 1e-14);
 
     return 0;
 }

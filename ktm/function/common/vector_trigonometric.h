@@ -103,5 +103,6 @@ KTM_CORE_FUNC std::enable_if_t<is_vector_v<V> && is_floating_point_base_v<V>, V>
 } // namespace ktm
 
 #include "../../detail/function/vector_trigonometric.inl"
+#include "../../detail/function/vector_trigonometric_simd.inl"
 
 #endif
